@@ -1,0 +1,16 @@
+{
+    "name": "DomainServices",
+    "rootNamespace": "",
+    "references": [
+        "GUID:325818836c6da31478b6ac6152462cba"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

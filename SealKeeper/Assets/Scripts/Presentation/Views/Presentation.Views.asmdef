@@ -1,0 +1,17 @@
+{
+    "name": "Presentation.Views",
+    "rootNamespace": "",
+    "references": [
+        "GUID:325818836c6da31478b6ac6152462cba",
+        "GUID:ee583fecc6efa81468717dd4cd74dadb"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

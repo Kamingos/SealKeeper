@@ -1,0 +1,17 @@
+{
+    "name": "Presentation.Presentations",
+    "rootNamespace": "",
+    "references": [
+        "GUID:09a1ceb43f190314e8a116a0bddcfeb9",
+        "GUID:d905d44986c276c4a8472bb150c49e76"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
