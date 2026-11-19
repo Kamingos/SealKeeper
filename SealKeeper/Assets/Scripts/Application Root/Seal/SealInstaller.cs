@@ -18,6 +18,7 @@ namespace Assets.Scripts.Application_Root.Seal
             Container.Bind<SealHappyReciver>()
                 .FromInstance(sealHappyReciver)
                 .AsSingle();
+
             Container.Bind<SealHappyApplyUseCase>().FromNew().AsSingle();
 
             Container.Bind<SealHappyPresentations>().FromNew();
