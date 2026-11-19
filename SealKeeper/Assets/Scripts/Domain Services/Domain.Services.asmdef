@@ -2,7 +2,8 @@
     "name": "DomainServices",
     "rootNamespace": "",
     "references": [
-        "GUID:325818836c6da31478b6ac6152462cba"
+        "GUID:325818836c6da31478b6ac6152462cba",
+        "GUID:d8b63aba1907145bea998dd612889d6b"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
