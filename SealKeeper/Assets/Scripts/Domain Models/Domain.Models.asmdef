@@ -2,8 +2,7 @@
     "name": "DomainModel",
     "rootNamespace": "",
     "references": [
-        "R3.Unity",
-        "Unity.Collections"
+        "R3.Unity"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
