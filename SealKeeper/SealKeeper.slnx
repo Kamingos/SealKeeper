@@ -12,9 +12,14 @@
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.Hands.csproj" />
   <Project Path="Unity.XR.Hands.Samples.VisualizerSample.csproj" />
   <Project Path="Zenject-TestFramework.csproj" />
+  <Project Path="Presentation.Views.csproj" />
+  <Project Path="DomainModel.csproj" />
   <Project Path="Zenject-PoolMonitor-Editor.csproj" />
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.InteractionSimulator.csproj" />
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.InteractionSimulator.Editor.csproj" />
+  <Project Path="Application.Root.csproj" />
   <Project Path="Assembly-CSharp-firstpass.csproj" />
+  <Project Path="Application.csproj" />
+  <Project Path="Presentation.Presentations.csproj" />
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.Hands.Editor.csproj" />
 </Solution>
