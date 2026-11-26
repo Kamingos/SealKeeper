@@ -14,22 +14,22 @@
 /// </summary>
 using Assets.Scripts.Domain_Models.AI_Movement;
 using Unity.Mathematics;
+using System;
 
 namespace Assets.Scripts.Domain_Services.AI_Movement
 {
     public class MovementService
     {
-        private readonly System.Random _random = new();
+        private readonly System.Random _random = new(Guid.NewGuid().GetHashCode());
 
         public float3 ChooseNextDestination(MovementStateData state, WanderAreaModel area)
         {
             var point = GetRandomPoint(area);
-            state.Destination = point;
             state.IsMoving = true;
+            state.Destination = point;
             return point;
         }
-
-        public void MarkStopped(MovementStateData state) => state.IsMoving = false;
+        public void CompleteMovement(MovementStateData state) => state.IsMoving = false;
 
         public float3 GetRandomPoint(WanderAreaModel area)
         {
