@@ -2,7 +2,8 @@
     "name": "DomainModel",
     "rootNamespace": "",
     "references": [
-        "R3.Unity"
+        "R3.Unity",
+        "Unity.Mathematics"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
