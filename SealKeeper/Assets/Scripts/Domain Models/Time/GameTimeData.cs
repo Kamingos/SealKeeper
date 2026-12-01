@@ -1,3 +1,9 @@
+/// <summary>
+/// Модель игрового времени: текущий час (0..24), номер дня.
+/// Часы и день реактивные, поэтому подписчики получают уведомление
+/// при каждом изменении.
+/// </summary>
+
 using System;
 using R3;
 
@@ -8,7 +14,7 @@ namespace Assets.Scripts.Domain_Models.Time
         private readonly ReactiveProperty<float> _hours;
         private readonly ReactiveProperty<int> _day = new(1);
 
-        public float Speed { get; set; } = 1f;
+        //public float Speed { get; set; } = 1f;
 
         public GameTimeData(float startHour = 8f) => _hours = new(startHour);
 

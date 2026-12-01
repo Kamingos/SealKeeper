@@ -1,4 +1,9 @@
-﻿using Assets.Scripts.Domain_Models.Time;
+﻿/// <summary>
+/// Каждый кадр сообщает системе суток, сколько реального времени прошло,
+/// чтобы игровое время шло вперёд.
+/// </summary>
+
+using Assets.Scripts.Domain_Models.Time;
 using Assets.Scripts.Domain_Services.Time;
 using Zenject;
 

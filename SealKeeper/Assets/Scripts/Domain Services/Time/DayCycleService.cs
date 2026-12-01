@@ -1,4 +1,12 @@
-﻿using Assets.Scripts.Domain_Models.Time;
+﻿/// <summary>
+/// Продвигает игровое время и определяет день или ночь.
+/// Advance делит время на отрезки по границам (закат, полночь, восход),
+/// так как днём и ночью игровое время идёт с разной скоростью.
+/// В полночь увеличивает номер дня и обнуляет часы.
+/// IsDay возвращает true между восходом и закатом.
+/// </summary>
+
+using Assets.Scripts.Domain_Models.Time;
 
 namespace Assets.Scripts.Domain_Services.Time
 {

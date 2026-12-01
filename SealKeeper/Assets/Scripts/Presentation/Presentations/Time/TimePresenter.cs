@@ -1,4 +1,11 @@
-﻿using Assets.Scripts.Domain_Models.Time;
+﻿/// <summary>
+/// Связывает модель времени с отображением. Подписывается на изменение часов,
+/// формирует строку «День N  ЧЧ:ММ» и передаёт её во View. Текст обновляется только
+/// при смене игровой минуты (DistinctUntilChanged), а не каждый кадр.
+/// Начальное значение приходит сразу при подписке.
+/// </summary>
+
+using Assets.Scripts.Domain_Models.Time;
 using Assets.Scripts.Presentation.Views.Time;
 using R3;
 using System;

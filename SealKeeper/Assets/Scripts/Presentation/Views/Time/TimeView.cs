@@ -1,4 +1,9 @@
-﻿using TMPro;
+﻿/// <summary>
+/// Хранит ссылку на TMP_Text в сцене.
+/// Только выводит переданный Presenter текст через SetText.
+/// </summary>
+
+using TMPro;
 using UnityEngine;
 
 

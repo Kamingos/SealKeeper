@@ -1,4 +1,9 @@
-﻿using Assets.Scripts.Application.Time;
+﻿/// <summary>
+/// Регистрирует в контейнере Zenject:
+/// настройки цикла, модель времени, сервис, View, Ticker и Presenter.
+/// </summary>
+
+using Assets.Scripts.Application.Time;
 using Assets.Scripts.Domain_Models.Time;
 using Assets.Scripts.Domain_Services.Time;
 using Assets.Scripts.Presentation.Presentations.Time;
