@@ -11,7 +11,8 @@ namespace Assets.Scripts.Domain_Services.Time
 
         public void Advance(GameTimeData time, float deltaSeconds)
         {
-            float remaining = deltaSeconds * time.Speed;
+            //float remaining = deltaSeconds * time.Speed;
+            float remaining = deltaSeconds;
 
             while (remaining > 0f)
             {
