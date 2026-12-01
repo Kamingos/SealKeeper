@@ -1,9 +1,7 @@
 ﻿/// <summary>
-/// Продвигает игровое время и определяет день или ночь.
-/// Advance делит время на отрезки по границам (закат, полночь, восход),
-/// так как днём и ночью игровое время идёт с разной скоростью.
-/// В полночь увеличивает номер дня и обнуляет часы.
-/// IsDay возвращает true между восходом и закатом.
+/// Продвигает игровое время с постоянной скоростью: 24 игровых часа
+/// за CycleRealSeconds реальных секунд. При переходе через 24:00
+/// увеличивает номер дня. IsDay возвращает true между восходом и закатом.
 /// </summary>
 
 using Assets.Scripts.Domain_Models.Time;
@@ -19,31 +17,15 @@ namespace Assets.Scripts.Domain_Services.Time
 
         public void Advance(GameTimeData time, float deltaSeconds)
         {
-            //float remaining = deltaSeconds * time.Speed;
-            float remaining = deltaSeconds;
+            float hoursPerSecond = 24f / _s.CycleRealSeconds;
+            float hours = time.Hours + deltaSeconds * hoursPerSecond;
 
-            while (remaining > 0f)
+            while (hours >= 24f)
             {
-                bool day = IsDay(time.Hours);
-                float speed = day
-                    ? (_s.Sunset - _s.Sunrise) / _s.DayRealSeconds
-                    : (24f - (_s.Sunset - _s.Sunrise)) / _s.NightRealSeconds;
-
-                float boundary = day ? _s.Sunset : (time.Hours >= _s.Sunset ? 24f : _s.Sunrise);
-                float toBoundary = (boundary - time.Hours) / speed;
-
-                if (remaining < toBoundary)
-                {
-                    time.Hours += remaining * speed;
-                    remaining = 0f;
-                }
-                else
-                {
-                    remaining -= toBoundary;
-                    if (boundary >= 24f) { time.Day++; time.Hours = 0f; }
-                    else time.Hours = boundary;
-                }
+                hours -= 24f;
+                time.Day++;
             }
+            time.Hours = hours;
         }
 
         public string Format(GameTimeData time)

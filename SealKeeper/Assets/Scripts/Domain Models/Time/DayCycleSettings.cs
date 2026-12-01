@@ -9,15 +9,13 @@ namespace Assets.Scripts.Domain_Models.Time
     {
         public float Sunrise { get; }
         public float Sunset { get; }
-        public float DayRealSeconds { get; }
-        public float NightRealSeconds { get; }
+        public float CycleRealSeconds { get; }
 
-        public DayCycleSettings(float dayMinutes = 21f, float nightMinutes = 9f,
-                                float sunrise = 5f, float sunset = 22f)
+        public DayCycleSettings(float cycleMinutes = 30f, float sunrise = 5f, float sunset = 22f)
         {
-            DayRealSeconds = dayMinutes * 60f;
-            NightRealSeconds = nightMinutes * 60f;
-            Sunrise = sunrise; Sunset = sunset;
+            CycleRealSeconds = cycleMinutes * 60f;
+            Sunrise = sunrise;
+            Sunset = sunset;
         }
     }
 }
