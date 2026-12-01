@@ -1,6 +1,6 @@
-﻿using Assets.Scripts.Domain_Models.DayCycle;
+﻿using Assets.Scripts.Domain_Models.Time;
 
-namespace Assets.Scripts.Domain_Services.DayCycle
+namespace Assets.Scripts.Domain_Services.Time
 {
     public class DayCycleService
     {
@@ -11,7 +11,7 @@ namespace Assets.Scripts.Domain_Services.DayCycle
 
         public void Advance(GameTimeData time, float deltaSeconds)
         {
-            float remaining = deltaSeconds;
+            float remaining = deltaSeconds * time.Speed;
 
             while (remaining > 0f)
             {

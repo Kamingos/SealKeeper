@@ -1,7 +1,4 @@
-﻿using UnityEditor;
-using UnityEngine;
-
-namespace Assets.Scripts.Domain_Models.DayCycle
+﻿namespace Assets.Scripts.Domain_Models.Time
 {
     public sealed class DayCycleSettings
     {

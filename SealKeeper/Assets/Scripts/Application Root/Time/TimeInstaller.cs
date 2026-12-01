@@ -1,14 +1,12 @@
-﻿using Assets.Scripts.Application.DayCycle;
-using Assets.Scripts.Domain_Models.DayCycle;
-using Assets.Scripts.Domain_Services.DayCycle;
-using Assets.Scripts.Presentation.Presentations.DayCycle;
-using Assets.Scripts.Presentation.Views.DayCycle;
-using System.ComponentModel;
-using UnityEditor;
+﻿using Assets.Scripts.Application.Time;
+using Assets.Scripts.Domain_Models.Time;
+using Assets.Scripts.Domain_Services.Time;
+using Assets.Scripts.Presentation.Presentations.Time;
+using Assets.Scripts.Presentation.Views.Time;
 using UnityEngine;
 using Zenject;
 
-namespace Assets.Scripts.Application_Root.DayCycle
+namespace Assets.Scripts.Application_Root.Time
 {
     public class TimeInstaller : MonoInstaller
     {
@@ -17,7 +15,7 @@ namespace Assets.Scripts.Application_Root.DayCycle
         public override void InstallBindings()
         {
             Container.Bind<DayCycleSettings>().AsSingle();
-            Container.Bind<GameTimeData>().AsSingle();
+            Container.BindInterfacesAndSelfTo<GameTimeData>().AsSingle();
             Container.Bind<DayCycleService>().AsSingle();
 
             Container.Bind<TimeView>().FromInstance(timeView);

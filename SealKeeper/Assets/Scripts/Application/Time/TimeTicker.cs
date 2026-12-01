@@ -1,8 +1,8 @@
-﻿using Assets.Scripts.Domain_Models.DayCycle;
-using Assets.Scripts.Domain_Services.DayCycle;
+﻿using Assets.Scripts.Domain_Models.Time;
+using Assets.Scripts.Domain_Services.Time;
 using Zenject;
 
-namespace Assets.Scripts.Application.DayCycle
+namespace Assets.Scripts.Application.Time
 {
     public sealed class TimeTicker : ITickable
     {

@@ -1,12 +1,14 @@
 using System;
 using R3;
 
-namespace Assets.Scripts.Domain_Models.DayCycle
+namespace Assets.Scripts.Domain_Models.Time
 {
     public class GameTimeData : IDisposable
     {
-        private readonly ReactiveProperty<float> _hours;   // 0..24
+        private readonly ReactiveProperty<float> _hours;
         private readonly ReactiveProperty<int> _day = new(1);
+
+        public float Speed { get; set; } = 1f;
 
         public GameTimeData(float startHour = 8f) => _hours = new(startHour);
 
