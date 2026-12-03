@@ -1,4 +1,6 @@
-﻿using Assets.Scripts.Application.SealUseCase;
+﻿
+using Assets.Scripts.Application.AIMovementUseCase;
+using Assets.Scripts.Application.SealUseCase;
 using Assets.Scripts.Domain_Models.Seal;
 using Assets.Scripts.Presentation.Presentations.SealRecievers;
 using Assets.Scripts.Presentation.Views.SealReciever.Realization;
@@ -9,19 +11,21 @@ namespace Assets.Scripts.Application_Root.Seal
 {
     public class SealInstaller : MonoInstaller
     {
-        [SerializeField] SealHappyReciver sealHappyReciver;
+        [SerializeField] private SealHappyReciver sealHappyReciver;
+
 
         public override void InstallBindings()
         {
-            Container.Bind<SealStateData>().FromNew().AsSingle();
+            // Существующая механика счастья
+            Container.Bind<SealStateData>().AsSingle();
 
             Container.Bind<SealHappyReciver>()
                 .FromInstance(sealHappyReciver)
                 .AsSingle();
 
-            Container.Bind<SealHappyApplyUseCase>().FromNew().AsSingle();
+            Container.Bind<SealHappyApplyUseCase>().AsSingle();
 
-            Container.Bind<SealHappyPresentations>().FromNew();
+            Container.Bind<SealHappyPresentations>().AsSingle();
         }
     }
 }

@@ -1,57 +1,92 @@
 using R3;
 using System;
-using System.Diagnostics;
 
 namespace Assets.Scripts.Domain_Models.Seal
 {
     [Serializable]
-    public class SealStateData
+    public class SealStateData : IDisposable
     {
-        private ReactiveProperty<float> _hp; // 0..1; 
-        private ReactiveProperty<float> _happy; // 0..1
-        private ReactiveProperty<float> _satiety; // 0..1
+        public const float MaxLevel = 100f;
+        public const float MaxValue = 100f;
+
+        private readonly ReactiveProperty<float> _hp = new(100f);        // 0..MaxValue
+        private readonly ReactiveProperty<float> _happy = new(50f);      // 0..MaxValue
+        private readonly ReactiveProperty<float> _satiety = new(50f);    // 0..MaxValue
+        private readonly ReactiveProperty<float> _level = new(0f);       // 0..MaxLevel (очки уровня, 1 очко = 1%)
+        private readonly ReactiveProperty<SealStage> _stage = new(SealStage.Belek);
+        private readonly ReactiveProperty<bool> _isReadyForRelease = new(false);
+
+        // ---------- Значения ----------
 
         public float HealthPoits
         {
             get => _hp.Value;
-            set
-            {
-                if (value < 0) _hp.Value = 0;
-
-                if (value > 1) _hp.Value = 1;
-
-                _hp.Value = value;
-            }
+            set => _hp.Value = Clamp(value, 0f, MaxValue);
         }
 
         public float Happy
         {
             get => _happy.Value;
-            set
-            {
-                if (value < 0) _happy.Value = 0;
-
-                if (value > 1) _happy.Value = 1;
-
-                _happy.Value = value;
-            }
+            set => _happy.Value = Clamp(value, 0f, MaxValue);
         }
 
         public float Satiety
         {
             get => _satiety.Value;
-            set
-            {
-                if (value < 0) _satiety.Value = 0;
-
-                if (value > 1) _satiety.Value = 1;
-
-                _satiety.Value = value;
-            }
+            set => _satiety.Value = Clamp(value, 0f, MaxValue);
         }
+
+        /// <summary>Очки уровня внутри текущей стадии: 0..100.</summary>
+        public float Level
+        {
+            get => _level.Value;
+            set => _level.Value = Clamp(value, 0f, MaxLevel);
+        }
+
+        public SealStage Stage
+        {
+            get => _stage.Value;
+            set => _stage.Value = value;
+        }
+
+        /// <summary>Взрослый тюлень достиг 100 очков: здоров и пора выпускать на волю.</summary>
+        public bool IsReadyForRelease
+        {
+            get => _isReadyForRelease.Value;
+            set => _isReadyForRelease.Value = value;
+        }
+
+        // ---------- Значения уже в процентах (0..100) ----------
+
+        public float HappyPercent => Happy;
+        public float SatietyPercent => Satiety;
+
+        // ---------- События ----------
 
         public Observable<float> OnHealthPointsChanged => _hp;
         public Observable<float> OnHappyChanged => _happy;
         public Observable<float> OnSatietyChanged => _satiety;
+        public Observable<float> OnHappyPercentChanged => _happy;
+        public Observable<float> OnSatietyPercentChanged => _satiety;
+        public Observable<float> OnLevelChanged => _level;
+        public Observable<SealStage> OnStageChanged => _stage;
+        public Observable<bool> OnReadyForReleaseChanged => _isReadyForRelease;
+
+        public void Dispose()
+        {
+            _hp.Dispose();
+            _happy.Dispose();
+            _satiety.Dispose();
+            _level.Dispose();
+            _stage.Dispose();
+            _isReadyForRelease.Dispose();
+        }
+
+        private static float Clamp(float value, float min, float max)
+        {
+            if (value < min) return min;
+            if (value > max) return max;
+            return value;
+        }
     }
 }
