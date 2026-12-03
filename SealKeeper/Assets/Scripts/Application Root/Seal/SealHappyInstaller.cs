@@ -23,7 +23,7 @@ namespace Assets.Scripts.Application_Root.Seal
                     ctx.Container.ResolveId<SealStageConfig>(SealStage.Adult)))
                 .AsSingle();
 
-            Container.Bind<SealHappyPresentations>().AsSingle();
+            Container.BindInterfacesTo<SealHappyPresentations>().AsSingle();
         }
     }
 }
