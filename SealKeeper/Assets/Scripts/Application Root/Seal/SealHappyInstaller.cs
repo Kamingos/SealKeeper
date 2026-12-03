@@ -1,0 +1,29 @@
+using Assets.Scripts.Application.SealUseCase;
+using Assets.Scripts.Domain_Configs.Seal;
+using Assets.Scripts.Domain_Models.Seal;
+using Assets.Scripts.Domain_Services.Seal;
+using Assets.Scripts.Presentation.Presentations.SealRecievers;
+using Zenject;
+
+namespace Assets.Scripts.Application_Root.Seal
+{
+    /// <summary>Сервис счастья.</summary>
+    public class SealHappyInstaller : MonoInstaller
+    {
+        public override void InstallBindings()
+        {
+            Container.Bind<SealHappyApplyUseCase>().AsSingle();
+
+            Container.Bind<SealHappyService>()
+                .FromMethod(ctx => new SealHappyService(
+                    ctx.Container.Resolve<SealStateData>(),
+                    ctx.Container.ResolveId<SealStageConfig>(SealStage.Belek),
+                    ctx.Container.ResolveId<SealStageConfig>(SealStage.Kumutkan),
+                    ctx.Container.ResolveId<SealStageConfig>(SealStage.Serka),
+                    ctx.Container.ResolveId<SealStageConfig>(SealStage.Adult)))
+                .AsSingle();
+
+            Container.Bind<SealHappyPresentations>().AsSingle();
+        }
+    }
+}
