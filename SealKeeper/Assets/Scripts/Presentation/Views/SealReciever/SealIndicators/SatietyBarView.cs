@@ -14,10 +14,10 @@ namespace Assets.Scripts.Presentation.Views.SealIndicators
 
         private Camera _camera;
 
-        /// <param name="value01">Сытость 0..1</param>
-        public void SetValue(float value01)
+        /// <param name="value">Сытость 0..100</param>
+        public void SetValue(float value)
         {
-            _fill.fillAmount = value01;
+            _fill.fillAmount = Mathf.Clamp01(value / 100f);
         }
 
         private void LateUpdate()

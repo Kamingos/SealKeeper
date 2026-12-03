@@ -23,7 +23,7 @@ namespace Assets.Scripts.Domain_Services.Seal
 
         public void AddHappy()
         {
-            _data.Happy += _configs.Get(_data.Stage).PlayHappyPercent / 100f;
+            _data.Happy += _configs.Get(_data.Stage).PlayHappyPercent;
         }
     }
 }

@@ -10,7 +10,7 @@ namespace Assets.Scripts.Presentation.Views.SealApplyer
     [RequireComponent(typeof(Collider))]
     public class SealHappyApplier : MonoBehaviour
     {
-        float _happyAddValue = 0.1f;
+        float _happyAddValue = 10f;
 
         public void Init(float happyAddValue)
         {

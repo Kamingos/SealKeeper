@@ -7,10 +7,11 @@ namespace Assets.Scripts.Domain_Models.Seal
     public class SealStateData : IDisposable
     {
         public const float MaxLevel = 100f;
+        public const float MaxValue = 100f;
 
-        private readonly ReactiveProperty<float> _hp = new(1f);          // 0..1
-        private readonly ReactiveProperty<float> _happy = new(0.5f);     // 0..1
-        private readonly ReactiveProperty<float> _satiety = new(0.5f);   // 0..1
+        private readonly ReactiveProperty<float> _hp = new(100f);        // 0..MaxValue
+        private readonly ReactiveProperty<float> _happy = new(50f);      // 0..MaxValue
+        private readonly ReactiveProperty<float> _satiety = new(50f);    // 0..MaxValue
         private readonly ReactiveProperty<float> _level = new(0f);       // 0..MaxLevel (очки уровня, 1 очко = 1%)
         private readonly ReactiveProperty<SealStage> _stage = new(SealStage.Belek);
         private readonly ReactiveProperty<bool> _isReadyForRelease = new(false);
@@ -20,19 +21,19 @@ namespace Assets.Scripts.Domain_Models.Seal
         public float HealthPoits
         {
             get => _hp.Value;
-            set => _hp.Value = Clamp(value, 0f, 1f);
+            set => _hp.Value = Clamp(value, 0f, MaxValue);
         }
 
         public float Happy
         {
             get => _happy.Value;
-            set => _happy.Value = Clamp(value, 0f, 1f);
+            set => _happy.Value = Clamp(value, 0f, MaxValue);
         }
 
         public float Satiety
         {
             get => _satiety.Value;
-            set => _satiety.Value = Clamp(value, 0f, 1f);
+            set => _satiety.Value = Clamp(value, 0f, MaxValue);
         }
 
         /// <summary>Очки уровня внутри текущей стадии: 0..100.</summary>
@@ -55,18 +56,18 @@ namespace Assets.Scripts.Domain_Models.Seal
             set => _isReadyForRelease.Value = value;
         }
 
-        // ---------- Для отображения в процентах (0..100) ----------
+        // ---------- Значения уже в процентах (0..100) ----------
 
-        public float HappyPercent => Happy * 100f;
-        public float SatietyPercent => Satiety * 100f;
+        public float HappyPercent => Happy;
+        public float SatietyPercent => Satiety;
 
         // ---------- События ----------
 
         public Observable<float> OnHealthPointsChanged => _hp;
         public Observable<float> OnHappyChanged => _happy;
         public Observable<float> OnSatietyChanged => _satiety;
-        public Observable<float> OnHappyPercentChanged => _happy.Select(x => x * 100f);
-        public Observable<float> OnSatietyPercentChanged => _satiety.Select(x => x * 100f);
+        public Observable<float> OnHappyPercentChanged => _happy;
+        public Observable<float> OnSatietyPercentChanged => _satiety;
         public Observable<float> OnLevelChanged => _level;
         public Observable<SealStage> OnStageChanged => _stage;
         public Observable<bool> OnReadyForReleaseChanged => _isReadyForRelease;
