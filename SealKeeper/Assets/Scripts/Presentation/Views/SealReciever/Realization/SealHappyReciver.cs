@@ -6,24 +6,20 @@ namespace Assets.Scripts.Presentation.Views.SealReciever.Realization
 {
     public class SealHappyReciver : MonoBehaviour, IHappyReciever
     {
-        private Subject<float> OnTriggerEnter;
+        // Создаём сразу, а не в Awake: Presenter может подписаться раньше, чем сработает Awake.
+        private readonly Subject<float> _onTriggerEnter = new();
 
-        public Observable<float> OnTriggerEnterEvent => OnTriggerEnter;
+        public Observable<float> OnTriggerEnterEvent => _onTriggerEnter;
 
         public void Execute(float value)
         {
-            Debug.Log($"[SealHappyReciver]: {gameObject.name} has {value.ToString()} value");
-            OnTriggerEnter.OnNext(value);
-        }
-
-        void Awake()
-        {
-            OnTriggerEnter = new();
+            Debug.Log($"[SealHappyReciver]: {gameObject.name} has {value} value");
+            _onTriggerEnter.OnNext(value);
         }
 
         private void OnDestroy()
         {
-            OnTriggerEnter.Dispose();
+            _onTriggerEnter.Dispose();
         }
     }
 }

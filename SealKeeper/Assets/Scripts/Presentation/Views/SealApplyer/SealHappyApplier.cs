@@ -10,18 +10,13 @@ namespace Assets.Scripts.Presentation.Views.SealApplyer
     [RequireComponent(typeof(Collider))]
     public class SealHappyApplier : MonoBehaviour
     {
-        float _happyAddValue = 10f;
-
-        public void Init(float happyAddValue)
-        {
-            _happyAddValue = happyAddValue;
-        }
+        public float happyAddValue = 5f;
 
         void OnTriggerEnter(Collider other)
         {
             if (other.TryGetComponent(out IHappyReciever happyReciever))
             {
-                happyReciever.Execute(_happyAddValue);
+                happyReciever.Execute(happyAddValue);
             }
         }
     }
