@@ -2,8 +2,7 @@
 using Assets.Scripts.Application.AIMovementUseCase;
 using Assets.Scripts.Application.SealUseCase;
 using Assets.Scripts.Domain_Models.Seal;
-using Assets.Scripts.Presentation.Presentations.SealRecievers;
-using Assets.Scripts.Presentation.Views.SealReciever.Realization;
+using Assets.Scripts.Presentation.SealReciever.Realization;
 using UnityEngine;
 using Zenject;
 
@@ -12,6 +11,7 @@ namespace Assets.Scripts.Application_Root.Seal
     public class SealInstaller : MonoInstaller
     {
         [SerializeField] private SealHappyReciver sealHappyReciver;
+        [SerializeField] private SealSatietyReciver SealSatietyReciver;
 
 
         public override void InstallBindings()
@@ -23,9 +23,9 @@ namespace Assets.Scripts.Application_Root.Seal
                 .FromInstance(sealHappyReciver)
                 .AsSingle();
 
-            Container.Bind<SealHappyApplyUseCase>().AsSingle();
-
-            Container.Bind<SealHappyPresentations>().AsSingle();
+            Container.Bind<SealSatietyReciver>()
+                .FromInstance(SealSatietyReciver)
+                .AsSingle();
         }
     }
 }

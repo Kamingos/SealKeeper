@@ -1,4 +1,4 @@
-namespace Assets.Scripts.Presentation.Views.SealReciever.Interfaces
+namespace Assets.Scripts.Presentation.SealReciever.Interfaces
 {
     public interface ISatietyReciever
     {

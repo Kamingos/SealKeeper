@@ -1,8 +1,8 @@
 using Assets.Scripts.Application.AIMovementUseCase;
 using Assets.Scripts.Domain_Models.AI_Movement;
 using Assets.Scripts.Domain_Services.AI_Movement;
-using Assets.Scripts.Presentation.Presentations.AIMovement;
-using Assets.Scripts.Presentation.Views.AIMovement;
+using Assets.Scripts.Application.AIMovement;
+using Assets.Scripts.Presentation.AIMovement;
 using UnityEngine;
 using Zenject;
 

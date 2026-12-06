@@ -23,7 +23,7 @@ namespace Assets.Scripts.Domain_Services.Seal
 
         public void AddSatiety()
         {
-            _data.Satiety += _configs.Get(_data.Stage).FeedSatietyPercent / 100f;
+            _data.Satiety += _configs.Get(_data.Stage).FeedSatietyPercent;
         }
     }
 }

@@ -6,8 +6,7 @@
 using Assets.Scripts.Application.Time;
 using Assets.Scripts.Domain_Models.Time;
 using Assets.Scripts.Domain_Services.Time;
-using Assets.Scripts.Presentation.Presentations.Time;
-using Assets.Scripts.Presentation.Views.Time;
+using Assets.Scripts.Presentation.Time;
 using UnityEngine;
 using Zenject;
 

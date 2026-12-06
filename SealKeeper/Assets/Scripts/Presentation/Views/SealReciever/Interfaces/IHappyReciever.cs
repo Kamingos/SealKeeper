@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Assets.Scripts.Presentation.Views.SealReciever.Interfaces
+namespace Assets.Scripts.Presentation.SealReciever.Interfaces
 {
     public interface IHappyReciever
     {
