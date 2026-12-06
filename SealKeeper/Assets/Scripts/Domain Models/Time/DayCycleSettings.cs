@@ -11,7 +11,7 @@ namespace Assets.Scripts.Domain_Models.Time
         public float Sunset { get; }
         public float CycleRealSeconds { get; }
 
-        public DayCycleSettings(float cycleMinutes = 30f, float sunrise = 5f, float sunset = 22f)
+        public DayCycleSettings(float cycleMinutes = 1f, float sunrise = 5f, float sunset = 22f)
         {
             CycleRealSeconds = cycleMinutes * 60f;
             Sunrise = sunrise;

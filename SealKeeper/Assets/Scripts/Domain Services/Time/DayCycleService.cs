@@ -2,9 +2,11 @@
 /// Продвигает игровое время с постоянной скоростью: 24 игровых часа
 /// за CycleRealSeconds реальных секунд. При переходе через 24:00
 /// увеличивает номер дня. IsDay возвращает true между восходом и закатом.
+/// GetSunAngle и GetSunIntensity по времени суток вычисляют положение и яркость солнца.
 /// </summary>
 
 using Assets.Scripts.Domain_Models.Time;
+using Unity.Mathematics;
 
 namespace Assets.Scripts.Domain_Services.Time
 {
@@ -28,11 +30,18 @@ namespace Assets.Scripts.Domain_Services.Time
             time.Hours = hours;
         }
 
-        public string Format(GameTimeData time)
+        public float GetSunAngle(float hours)
         {
-            int h = (int)time.Hours;
-            int m = (int)((time.Hours - h) * 60f);
-            return $"День {time.Day}  {h:00}:{m:00}";
+            float dayLen = _s.Sunset - _s.Sunrise;
+            if (IsDay(hours))
+                return (hours - _s.Sunrise) / dayLen * 180f;
+
+            float nightLen = 24f - dayLen;
+            float sinceSunset = hours >= _s.Sunset ? hours - _s.Sunset : hours + 24f - _s.Sunset;
+            return 180f + sinceSunset / nightLen * 180f;
         }
+
+        public float GetSunIntensity(float hours)
+            => math.max(0f, math.sin(math.radians(GetSunAngle(hours))));
     }
 }

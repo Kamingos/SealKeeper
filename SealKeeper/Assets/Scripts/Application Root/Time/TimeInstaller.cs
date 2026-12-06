@@ -16,6 +16,7 @@ namespace Assets.Scripts.Application_Root.Time
     public class TimeInstaller : MonoInstaller
     {
         [SerializeField] private TimeView timeView;
+        [SerializeField] private SunView sunView;
 
         public override void InstallBindings()
         {
@@ -26,6 +27,8 @@ namespace Assets.Scripts.Application_Root.Time
             Container.Bind<TimeView>().FromInstance(timeView);
             Container.BindInterfacesTo<TimeTicker>().AsSingle();
             Container.BindInterfacesTo<TimePresenter>().AsSingle();
+            Container.Bind<SunView>().FromInstance(sunView).AsSingle();
+            Container.BindInterfacesTo<SunUseCase>().AsSingle();
         }
     }
 }
