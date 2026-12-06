@@ -1,8 +1,8 @@
-using Assets.Scripts.Presentation.Views.SealReciever.Interfaces;
+using Assets.Scripts.Presentation.SealReciever.Interfaces;
 using R3;
 using UnityEngine;
 
-namespace Assets.Scripts.Presentation.Views.SealReciever.Realization
+namespace Assets.Scripts.Presentation.SealReciever.Realization
 {
     /// <summary>Вешается на голову тюленя (на тот же объект, где коллайдер).</summary>
     public class SealSatietyReciver : MonoBehaviour, ISatietyReciever

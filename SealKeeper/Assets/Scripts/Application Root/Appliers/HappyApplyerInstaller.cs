@@ -1,4 +1,4 @@
-using Assets.Scripts.Presentation.Views.SealApplyer;
+using Assets.Scripts.Presentation.SealApplyer;
 using UnityEngine;
 using Zenject;
 

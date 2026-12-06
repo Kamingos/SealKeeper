@@ -1,8 +1,8 @@
 ﻿using UnityEngine;
 using R3;
-using Assets.Scripts.Presentation.Views.SealReciever.Interfaces;
+using Assets.Scripts.Presentation.SealReciever.Interfaces;
 
-namespace Assets.Scripts.Presentation.Views.SealReciever.Realization
+namespace Assets.Scripts.Presentation.SealReciever.Realization
 {
     public class SealHappyReciver : MonoBehaviour, IHappyReciever
     {

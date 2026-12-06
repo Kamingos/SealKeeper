@@ -1,5 +1,5 @@
-using Assets.Scripts.Presentation.Presentations.SealIndicators;
-using Assets.Scripts.Presentation.Views.SealIndicators;
+using Assets.Scripts.Application.Seal;
+using Assets.Scripts.Presentation.SealIndicators;
 using UnityEngine;
 using Zenject;
 

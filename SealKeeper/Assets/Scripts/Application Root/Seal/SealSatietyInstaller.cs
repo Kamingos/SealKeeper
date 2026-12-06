@@ -2,7 +2,7 @@ using Assets.Scripts.Application.SealUseCase;
 using Assets.Scripts.Domain_Configs.Seal;
 using Assets.Scripts.Domain_Models.Seal;
 using Assets.Scripts.Domain_Services.Seal;
-using Assets.Scripts.Presentation.Presentations.SealRecievers;
+using Assets.Scripts.Application.Seal;
 using Zenject;
 
 namespace Assets.Scripts.Application_Root.Seal

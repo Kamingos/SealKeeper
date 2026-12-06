@@ -2,8 +2,7 @@
 using Assets.Scripts.Application.AIMovementUseCase;
 using Assets.Scripts.Application.SealUseCase;
 using Assets.Scripts.Domain_Models.Seal;
-using Assets.Scripts.Presentation.Presentations.SealRecievers;
-using Assets.Scripts.Presentation.Views.SealReciever.Realization;
+using Assets.Scripts.Presentation.SealReciever.Realization;
 using UnityEngine;
 using Zenject;
 
