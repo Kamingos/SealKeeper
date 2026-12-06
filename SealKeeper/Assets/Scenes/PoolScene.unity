@@ -644,14 +644,9 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3a9ab0e9dc18d464bae2a515627daec5, type: 3}
   m_Name: 
-<<<<<<< Updated upstream
   m_EditorClassIdentifier: Application.Root::Assets.Scripts.Application_Root.Time.TimeInstaller
   timeView: {fileID: 2041753626}
   sunView: {fileID: 1815318739}
-=======
-  m_EditorClassIdentifier: Application.Root::Assets.Scripts.Application_Root.DayCycle.TimeInstaller
-  timeView: {fileID: 392222886}
->>>>>>> Stashed changes
 --- !u!1 &610471077
 GameObject:
   m_ObjectHideFlags: 0
@@ -3063,9 +3058,4 @@ SceneRoots:
   - {fileID: 170765781}
   - {fileID: 392061370}
   - {fileID: 496489151}
-<<<<<<< Updated upstream
   - {fileID: 2041753629}
-=======
-  - {fileID: 950499415}
-  - {fileID: 392222887}
->>>>>>> Stashed changes
