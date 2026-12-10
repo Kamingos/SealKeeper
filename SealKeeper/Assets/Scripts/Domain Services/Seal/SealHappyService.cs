@@ -4,7 +4,7 @@ using System;
 
 namespace Assets.Scripts.Domain_Services.Seal
 {
-    /// <summary>Счастье тюленя. Прибавка берётся из конфига текущей стадии.</summary>
+    /// <summary>Счастье тюленя. Значения прибавок и спада берутся из конфига текущей стадии.</summary>
     public sealed class SealHappyService
     {
         private readonly SealStateData _data;
@@ -24,6 +24,18 @@ namespace Assets.Scripts.Domain_Services.Seal
         public void AddHappy()
         {
             _data.Happy += _configs.Get(_data.Stage).PlayHappyPercent;
+        }
+
+        /// <param name="gameHours">Сколько игровых часов прошло.</param>
+        /// <param name="isNight">Ночью счастье не падает ниже NightHappyFloor.</param>
+        public void DecreaseHappy(float gameHours, bool isNight)
+        {
+            if (gameHours <= 0f) return;
+
+            var config = _configs.Get(_data.Stage);
+            float floor = isNight ? config.NightHappyFloor : 0f;
+
+            _data.Happy = StatDecay.Apply(_data.Happy, config.HappyDecayPerHour * gameHours, floor);
         }
     }
 }
