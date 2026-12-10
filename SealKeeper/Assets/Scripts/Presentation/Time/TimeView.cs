@@ -13,8 +13,6 @@ namespace Assets.Scripts.Presentation.Time
     {
         [SerializeField] private TMP_Text _text;
 
-        public TMP_Text Text;
-
         public void SetText(string value) => _text.text = value;
     }
 }
