@@ -5,6 +5,7 @@ using Assets.Scripts.Domain_Models.Seal;
 using Assets.Scripts.Presentation.SealReciever.Realization;
 using UnityEngine;
 using Zenject;
+using Assets.Scripts.Application.Seal;
 
 namespace Assets.Scripts.Application_Root.Seal
 {
@@ -26,6 +27,8 @@ namespace Assets.Scripts.Application_Root.Seal
             Container.Bind<SealSatietyReciver>()
                 .FromInstance(SealSatietyReciver)
                 .AsSingle();
+
+            Container.BindInterfacesTo<SealDecayHandler>().AsSingle();
         }
     }
 }

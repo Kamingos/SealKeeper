@@ -4,7 +4,7 @@ using System;
 
 namespace Assets.Scripts.Domain_Services.Seal
 {
-    /// <summary>Сытость тюленя. Прибавка берётся из конфига текущей стадии.</summary>
+    /// <summary>Сытость тюленя. Значения прибавок и спада берутся из конфига текущей стадии.</summary>
     public sealed class SealSatietyService
     {
         private readonly SealStateData _data;
@@ -24,6 +24,18 @@ namespace Assets.Scripts.Domain_Services.Seal
         public void AddSatiety()
         {
             _data.Satiety += _configs.Get(_data.Stage).FeedSatietyPercent;
+        }
+
+        /// <param name="gameHours">Сколько игровых часов прошло.</param>
+        /// <param name="isNight">Ночью сытость не падает ниже NightSatietyFloor.</param>
+        public void DecreaseSatiety(float gameHours, bool isNight)
+        {
+            if (gameHours <= 0f) return;
+
+            var config = _configs.Get(_data.Stage);
+            float floor = isNight ? config.NightSatietyFloor : 0f;
+
+            _data.Satiety = StatDecay.Apply(_data.Satiety, config.SatietyDecayPerHour * gameHours, floor);
         }
     }
 }
