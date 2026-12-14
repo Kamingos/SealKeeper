@@ -436,7 +436,7 @@ namespace HardArtcore.ShoreLine.Editor
         // decorators under the tabs' own sub-headings. MaterialProperty setters keep undo and multi-editing.
         static void Field(MaterialEditor me, MaterialProperty prop, GUIContent label)
         {
-            if (prop.type == MaterialProperty.PropType.Texture)
+            if (prop.propertyType == UnityEngine.Rendering.ShaderPropertyType.Texture)
             {
                 me.TexturePropertySingleLine(label, prop);
                 return;
@@ -444,21 +444,21 @@ namespace HardArtcore.ShoreLine.Editor
             MaterialEditor.BeginProperty(prop);
             EditorGUI.showMixedValue = prop.hasMixedValue;
             EditorGUI.BeginChangeCheck();
-            switch (prop.type)
+            switch (prop.propertyType)
             {
-                case MaterialProperty.PropType.Color:
+                case UnityEngine.Rendering.ShaderPropertyType.Color:
                 {
                     var c = EditorGUILayout.ColorField(label, prop.colorValue, true, true, false);
                     if (EditorGUI.EndChangeCheck()) prop.colorValue = c;
                     break;
                 }
-                case MaterialProperty.PropType.Range:
+                case UnityEngine.Rendering.ShaderPropertyType.Range:
                 {
                     float v = EditorGUILayout.Slider(label, prop.floatValue, prop.rangeLimits.x, prop.rangeLimits.y);
                     if (EditorGUI.EndChangeCheck()) prop.floatValue = v;
                     break;
                 }
-                case MaterialProperty.PropType.Vector:
+                case UnityEngine.Rendering.ShaderPropertyType.Vector:
                 {
                     var v = EditorGUILayout.Vector4Field(label, prop.vectorValue);
                     if (EditorGUI.EndChangeCheck()) prop.vectorValue = v;

@@ -17,6 +17,7 @@ Material:
   - _HAW_REFLECTIONS
   - _HAW_REFRACTION
   - _HAW_SHORE_WAVES
+  - _HAW_SURFACE_FOAM
   - _HAW_WAVES
   - _HAW_WAVE_DAMPING
   m_InvalidKeywords: []
@@ -74,7 +75,7 @@ Material:
     - _Smoothness: 0.85
     - _SurfaceFoamAmount: 0.1
     - _SurfaceFoamCrest: 0.5
-    - _SurfaceFoamEnabled: 0
+    - _SurfaceFoamEnabled: 1
     - _WaveCount: 2
     - _WaveDampingDepth: 2
     - _WaveDampingEnabled: 1
