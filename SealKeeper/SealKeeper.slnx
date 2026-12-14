@@ -2,6 +2,7 @@
   <Project Path="Zenject.csproj" />
   <Project Path="Zenject-IntegrationTests-Editor.csproj" />
   <Project Path="DomainServices.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
   <Project Path="Zenject-ReflectionBaking-Editor.csproj" />
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.StarterAssets.csproj" />
   <Project Path="Zenject-UnitTests-Editor.csproj" />
@@ -11,12 +12,13 @@
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.StarterAssets.Editor.csproj" />
   <Project Path="Application.Root.csproj" />
   <Project Path="Presentation.Views.csproj" />
-  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="HardArtcore.ShoreLine.Editor.csproj" />
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.Hands.csproj" />
   <Project Path="Application.csproj" />
   <Project Path="Unity.XR.Hands.Samples.VisualizerSample.csproj" />
   <Project Path="Zenject-TestFramework.csproj" />
   <Project Path="DomainModel.csproj" />
+  <Project Path="HardArtcore.ShoreLine.csproj" />
   <Project Path="Zenject-PoolMonitor-Editor.csproj" />
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.InteractionSimulator.csproj" />
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.InteractionSimulator.Editor.csproj" />

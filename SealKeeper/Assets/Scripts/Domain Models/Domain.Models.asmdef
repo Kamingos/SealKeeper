@@ -3,7 +3,8 @@
     "rootNamespace": "",
     "references": [
         "R3.Unity",
-        "Unity.Mathematics"
+        "Unity.Mathematics",
+        "Unity.Behavior"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
