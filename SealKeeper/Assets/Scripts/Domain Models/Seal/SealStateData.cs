@@ -6,6 +6,20 @@ namespace Assets.Scripts.Domain_Models.Seal
     [Serializable]
     public class SealStateData : IDisposable
     {
+
+        // ---------- События ----------
+
+        public Observable<float> OnHealthPointsChanged => _hp;
+        public Observable<float> OnHappyChanged => _happy;
+        public Observable<float> OnSatietyChanged => _satiety;
+        public Observable<float> OnHappyPercentChanged => _happy;
+        public Observable<float> OnSatietyPercentChanged => _satiety;
+        public Observable<float> OnLevelChanged => _level;
+        public Observable<SealStage> OnStageChanged => _stage;
+        public Observable<bool> OnReadyForReleaseChanged => _isReadyForRelease;
+
+        // ---
+
         public const float MaxLevel = 100f;
         public const float MaxValue = 100f;
 
@@ -60,17 +74,6 @@ namespace Assets.Scripts.Domain_Models.Seal
 
         public float HappyPercent => Happy;
         public float SatietyPercent => Satiety;
-
-        // ---------- События ----------
-
-        public Observable<float> OnHealthPointsChanged => _hp;
-        public Observable<float> OnHappyChanged => _happy;
-        public Observable<float> OnSatietyChanged => _satiety;
-        public Observable<float> OnHappyPercentChanged => _happy;
-        public Observable<float> OnSatietyPercentChanged => _satiety;
-        public Observable<float> OnLevelChanged => _level;
-        public Observable<SealStage> OnStageChanged => _stage;
-        public Observable<bool> OnReadyForReleaseChanged => _isReadyForRelease;
 
         public void Dispose()
         {
