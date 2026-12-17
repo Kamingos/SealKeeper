@@ -1,6 +1,7 @@
 using Assets.Scripts.Domain_Models.Time;
 using Assets.Scripts.Domain_Services.Seal;
 using Assets.Scripts.Domain_Services.Time;
+using Assets.Scripts.Application.SealUseCase;
 using R3;
 using System;
 using Zenject;
@@ -22,6 +23,7 @@ namespace Assets.Scripts.Application.Seal
         private readonly DayCycleService _dayCycle;
         private readonly SealSatietyService _satiety;
         private readonly SealHappyService _happy;
+        private readonly SealHungerUseCase _hunger;
         private readonly CompositeDisposable _subscriptions = new();
 
         private float _lastTotalHours;
@@ -30,12 +32,14 @@ namespace Assets.Scripts.Application.Seal
             GameTimeData time,
             DayCycleService dayCycle,
             SealSatietyService satiety,
-            SealHappyService happy)
+            SealHappyService happy,
+            SealHungerUseCase hunger)
         {
             _time = time;
             _dayCycle = dayCycle;
             _satiety = satiety;
             _happy = happy;
+            _hunger = hunger;
         }
 
         public void Initialize()
@@ -67,6 +71,7 @@ namespace Assets.Scripts.Application.Seal
                 float hourOfDay = (t + step * 0.5f) % 24f;
                 bool isNight = !_dayCycle.IsDay(hourOfDay);
 
+                _hunger.ApplyHunger(step);
                 _satiety.DecreaseSatiety(step, isNight);
                 _happy.DecreaseHappy(step, isNight);
 

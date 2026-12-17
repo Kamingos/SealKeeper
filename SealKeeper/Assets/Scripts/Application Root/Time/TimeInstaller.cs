@@ -19,7 +19,7 @@ namespace Assets.Scripts.Application_Root.Time
 
         public override void InstallBindings()
         {
-            var DayCycleSettings = new DayCycleSettings(1f, 5, 25);
+            var DayCycleSettings = new DayCycleSettings(15f, 4f, 23.2f);
 
             Container.Bind<DayCycleSettings>().FromInstance(DayCycleSettings).AsSingle();
             Container.BindInterfacesAndSelfTo<GameTimeData>().AsSingle();

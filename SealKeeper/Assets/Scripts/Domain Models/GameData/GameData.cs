@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Assets.Scripts.Domain_Models.GameData
 {
-    public class GameData
+    public class GameData : IDisposable
     {
         public Observable<int> OnCurrentRatingChanged => _CurrentRating;
         public Observable<int> OnCurrentDaysCountChanged => _currentDaysCount;
