@@ -30,7 +30,7 @@ namespace Assets.Scripts.Domain_Services.Seal
 
         private void AddLevelPoints(float points)
         {
-            if (points <= 0f)
+            if (points <= 0f || _data.HasLeft || _data.IsReadyForRelease)
                 return;
 
             float newLevel = _data.Level + points;

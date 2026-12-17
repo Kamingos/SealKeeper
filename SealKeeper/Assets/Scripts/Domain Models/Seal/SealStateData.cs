@@ -17,6 +17,7 @@ namespace Assets.Scripts.Domain_Models.Seal
         public Observable<float> OnLevelChanged => _level;
         public Observable<SealStage> OnStageChanged => _stage;
         public Observable<bool> OnReadyForReleaseChanged => _isReadyForRelease;
+        public Observable<bool> OnHasLeftChanged => _hasLeft;
 
         // ---
 
@@ -29,6 +30,7 @@ namespace Assets.Scripts.Domain_Models.Seal
         private readonly ReactiveProperty<float> _level = new(0f);       // 0..MaxLevel (очки уровня, 1 очко = 1%)
         private readonly ReactiveProperty<SealStage> _stage = new(SealStage.Belek);
         private readonly ReactiveProperty<bool> _isReadyForRelease = new(false);
+        private readonly ReactiveProperty<bool> _hasLeft = new(false);
 
         // ---------- Значения ----------
 
@@ -70,6 +72,12 @@ namespace Assets.Scripts.Domain_Models.Seal
             set => _isReadyForRelease.Value = value;
         }
 
+        public bool HasLeft
+        {
+            get => _hasLeft.Value;
+            set => _hasLeft.Value = value;
+        }
+
         // ---------- Значения уже в процентах (0..100) ----------
 
         public float HappyPercent => Happy;
@@ -83,6 +91,7 @@ namespace Assets.Scripts.Domain_Models.Seal
             _level.Dispose();
             _stage.Dispose();
             _isReadyForRelease.Dispose();
+            _hasLeft.Dispose();
         }
 
         private static float Clamp(float value, float min, float max)
